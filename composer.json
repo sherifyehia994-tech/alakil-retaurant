@@ -1,0 +1,16 @@
+{
+    "name": "api/restaurant",
+    "description": "The Project is api For Restaurant (ERP_System)",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "Api\\Restaurant\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "sherifyehia"
+        }
+    ],
+    "require": {}
+}

@@ -1,0 +1,18 @@
+RewriteEngine On
+RewriteBase /AlAkil-restaurant/
+
+# Redirect root to public
+RewriteRule ^$ public/ [R=302,L]
+
+# Block direct access to sensitive directories
+RewriteRule ^(src|vendor|config)(/|$) - [F,L]
+
+# Existing PHP file handling
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.+)$ public/$1 [L]
+
+# Send remaining requests to public
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ public/ [L]
