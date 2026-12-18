@@ -1,0 +1,24 @@
+<?php
+
+$sql="CREATE TABLE IF NOT EXISTS users(
+id int PRIMARY KEY AUTO_INCREMENT,
+fullName VARCHAR(200) NOT NULL,
+email VARCHAR(150) NOT NULL,
+passwordHash VARCHAR(500) NOT NULL,
+phone VARCHAR(30) NOT NULL,
+isActive BOOLEAN DEFAULT 1,
+emailConfirmed BOOLEAN DEFAULT 1,
+imageUrl VARCHAR(500) NULL,
+
+optHash  VARCHAR(500) NULL,
+optExpired DATETIME ,
+role_id int NOT NULL,
+FOREIGN KEY(role_id) REFERENCES  roles(id),
+created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+ON UPDATE CURRENT_TIMESTAMP
+)"; 
+
+$db=new Db();
+
+$db->conn->exec($sql);
